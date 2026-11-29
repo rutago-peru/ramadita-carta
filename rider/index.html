@@ -196,6 +196,7 @@ h3{margin:16px 0 8px;font-size:18px;letter-spacing:-.3px;display:flex;align-item
 .mbot.glow,.mtop.glow{background:linear-gradient(160deg,rgba(var(--purr),.12),rgba(5,5,5,.95))}
 .lnm{position:absolute;left:50%;top:48px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:800;color:#FFF6EE;text-shadow:0 0 4px #000,0 0 4px #000,0 0 8px #000}
 .ldot{position:relative}.ldot em{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:900;color:#000;background:#fff;border-radius:8px;padding:1px 6px}
+.simhint{position:absolute;left:12px;right:12px;top:92px;z-index:4;background:rgba(0,0,0,.88);border:1px solid var(--org);border-radius:14px;padding:8px 12px;font-size:12.5px;color:var(--o2);text-align:center}
 /* ===== v6: pantalla Tú (estilo tranquilo) ===== */
 .pf{background:#000;color:#f4e8da;padding:calc(env(safe-area-inset-top) + 6px) 18px 110px}
 .pf .pft{display:flex;align-items:center;gap:8px;height:56px;margin:0 -6px 4px}
@@ -373,7 +374,7 @@ async function poll(){if(!real()||S.screen!=='app'||R.busy)return;R.busy=true;co
  if(S.auto&&S.online&&!R.mios.length&&R.disp.length&&nuevos.length)rAccept(R.disp[0].id);
  softRender()}
 function typing(){const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
-function softRender(){updateNav();if(modal||over||drag||typing()||S.screen!=='app')return;if(S.tab==='map'){if(real()&&mapSig!==msig()){render();return}mapRealUpdate();const c=$('nearN');if(c)c.textContent=real()?R.disp.length:S.avail.length;return}if(S.tab==='ped'||S.tab==='home')render()}
+function softRender(){updateNav();if(modal||over||drag||typing()||S.screen!=='app')return;if(S.tab==='map'){if(mapSig!==msig()){render();return}mapRealUpdate();const c=$('nearN');if(c)c.textContent=real()?R.disp.length:S.avail.length;return}if(S.tab==='ped'||S.tab==='home')render()}
 async function rAccept(id){tick();const j=await api('tomar',{id});if(!j.ok){toast(j.error||'No se pudo');await poll();return}S.acc++;save();toast('Pedido aceptado');S.sub='curso';await poll();render()}
 function rReject(id){R.hidden.add(id);S.rej++;save();R.disp=R.disp.filter(o=>o.id!==id);render()}
 async function rAct(a){const o=R.mios[0];if(!o)return;
@@ -499,9 +500,9 @@ function pedidos(){const isR=real(),admin=isR&&R.me&&R.me.admin;const n=isR?R.di
 function histHTML(max){const isR=real();const list=isR?R.hoy:S.hist;if(!list.length)return `<div class="glow mu" style="padding:28px;text-align:center">Aún no hay entregas hoy.</div>`;
  return `<div class="glow" style="padding:6px 14px">${list.slice(0,max).map(h=>{const s=isR?stOf(h):ST[h.store];const ex=isR?(h.cobro==='cobrado'?' · cobraste '+sol(h.efectivo):h.cobro==='no_pago'?' · cliente no pagó':' · ya pagado'):((h.tip?' · propina '+sol(h.tip):'')+(h.cash?' · cobraste '+sol(h.cash):'')+(h.np?' · cliente no pagó':''));const pay=isR?h.pago:h.pay+h.tip;return `<div class="hist"><div class="ini" style="background:${esc(s.c)};width:42px;height:42px;font-size:15px;border-radius:12px">${esc(s.i)}</div><div><div style="font-weight:700">${esc(s.n)}</div><div class="mu">${esc(h.id)}${ex}</div></div><b>+${sol(pay)}</b></div>`}).join('')}</div>`}
 function mapa(){const isR=real();const a=isR?R.mios[0]:S.active;const n=isR?R.disp.length:S.avail.length;
- return `<div class="map${isR?' rl':''}">${isR?'<div id="lmap" aria-label="Mapa de Trujillo"></div>':`<div class="mapimg"></div><svg id="mk" viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="xMidYMin meet" aria-hidden="true"></svg><div class="leg"><b style="color:#fff">Demanda</b><span><i style="background:#ff2d55"></i>Alta</span><span><i style="background:var(--o2)"></i>Media</span><span><i style="background:var(--pur)"></i>Baja</span></div>`}</div>
- <div class="mtop glow"><div class="avs" style="width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--org);box-shadow:0 0 14px rgba(var(--orgr),.7)">${avInner()}</div><div style="flex:1"><b style="color:${S.online?'var(--ok)':'#999'}">${S.online?'En línea':'Fuera de línea'}</b><div class="mu" id="gpsT">${isR?(R.pos?'GPS activo':'Esperando GPS…'):'Zona: Trujillo'}</div></div><div class="chip" style="background:rgba(var(--orgr),.25);border-color:var(--org)">Pedidos cercanos<b id="nearN" style="display:inline;margin-left:6px;color:#fff">${n}</b></div></div>
- ${isR?`<div class="mapbtns${a?' hi':''}"><button class="mapbtn" data-a="center" aria-label="Centrar en mi ubicación">${ic('nav',22)}</button><a class="mapbtn" id="gmb" href="${esc(gmRoute())}" target="_blank" rel="noopener" aria-label="Abrir Google Maps">${ic('map',22)}</a></div>`:''}
+ return `<div class="map rl"><div id="lmap" aria-label="Mapa de Trujillo"></div>${isR?'':'<div class="simhint">Modo de prueba: tu ubicación es real. Entra con tu código para ver restaurantes y pedidos reales.</div>'}</div>
+ <div class="mtop glow"><div class="avs" style="width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--org);box-shadow:0 0 14px rgba(var(--orgr),.7)">${avInner()}</div><div style="flex:1"><b style="color:${S.online?'var(--ok)':'#999'}">${S.online?'En línea':'Fuera de línea'}</b><div class="mu" id="gpsT">${R.pos?'GPS activo':'Esperando GPS…'}</div></div><div class="chip" style="background:rgba(var(--orgr),.25);border-color:var(--org)">Pedidos cercanos<b id="nearN" style="display:inline;margin-left:6px;color:#fff">${n}</b></div></div>
+ ${true?`<div class="mapbtns${a&&isR?' hi':''}"><button class="mapbtn" data-a="center" aria-label="Centrar en mi ubicación">${ic('nav',22)}</button><a class="mapbtn" id="gmb" href="${esc(gmRoute())}" target="_blank" rel="noopener" aria-label="Abrir Google Maps">${ic('map',22)}</a></div>`:''}
  <div class="mbot glow">${a?`<div class="row"><div style="flex:1;min-width:0"><b>Pedido en curso</b><div class="mu">${esc(isR?stOf(a).n:ST[a.store].n)} · ${esc(a.id)}<span id="rtinfo"></span></div></div><button class="btn sm" style="width:auto;padding:10px 16px" data-s="curso" data-t="ped">Abrir</button></div>${isR?`<a id="gmn" class="btn sm gmbtn" href="${esc(gmRoute())}" target="_blank" rel="noopener">${ic('nav',18,2.2)} Navegar en Google Maps</a>`:''}`:`<div class="row"><div style="color:var(--o2)">${ic('bike',34,1.6)}</div><div style="flex:1"><b style="font-size:17px">Pedidos en tu zona</b><div class="mu">${n} solicitudes disponibles</div></div><button class="btn sm" style="width:auto;padding:10px 14px" data-s="disp" data-t="ped">Ver pedidos ${ic('chev',15,3)}</button></div>`}</div>`}
 function ganancias(){const isR=real();const d=D();const mx=Math.max(...S.week,1),dd=['L','M','M','J','V','S','D'];
  return `<div class="scr" style="background:var(--bg);animation:up .5s var(--ease) both"><button class="back" data-a="closegan">${ic('chev',24,3)} Mis ganancias</button><div class="glow" style="padding:18px;margin-bottom:12px"><div class="mu">Tu ganancia de hoy</div>${N(d.earn,'s','gearn','big')}<div class="mu">${d.tdy} entregas${isR?'':' · semana '+sol(S.week.reduce((a,b)=>a+b,0))}</div>${isR?'':`<div class="bars">${S.week.map((v,i)=>`<div class="${i===6?'t':''}"><i style="height:${Math.max(4,v/mx*70)}px;animation-delay:${i*70}ms"></i>${dd[i]}</div>`).join('')}</div>`}</div>
@@ -526,7 +527,7 @@ function modalUI(){if(!modal)return '';const o=real()?R.mios[0]:S.active;if(!o&&
  if(modal.t==='done')return `<div class="modal" role="dialog" aria-modal="true"><div class="mc glow"><svg class="done-ring" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="40" pathLength="1"/><path d="M28 47l13 13 24-26" pathLength="1"/></svg><div class="mu">${modal.np?'Entrega registrada · reporte enviado':'¡Entrega completa!'}</div><div class="big" style="color:var(--ok);margin:6px 0" data-n="${modal.pay}" data-f="s" data-k="mpay">${sol(0)}</div>${modal.tip?`<span class="tg zn">Propina ${sol(modal.tip)}</span>`:''}<div class="mu" style="margin:10px 0">+10 XP</div>${modal.up?`<div class="lvl" style="margin-bottom:14px;animation:pop .8s .5s var(--spring) both">${ic('crown',14,2.2)} ¡Subiste a ${modal.nm}!</div>`:''}<button class="btn" data-a="ok">Continuar</button></div></div>`;return ''}
 /* ===== Mapa simulado ===== */
 let heading=0;
-function mapMount(){if(real())return mapRealMount();const m=$('mk');if(!m)return;let g=`<defs><radialGradient id="hh"><stop offset="0" stop-color="#ff2d55" stop-opacity=".55"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0"/></radialGradient></defs>`;
+function mapMount(){return mapRealMount();const m=$('mk');if(!m)return;let g=`<defs><radialGradient id="hh"><stop offset="0" stop-color="#ff2d55" stop-opacity=".55"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0"/></radialGradient></defs>`;
  HOT.forEach(h=>{const s=ST[h];g+=`<circle class="hp" cx="${s.x}" cy="${s.y}" r="95" fill="url(#hh)"/>`});
  Object.values(ST).forEach(s=>{g+=`<circle cx="${s.x}" cy="${s.y}" r="31" fill="#000" fill-opacity=".45"/><circle cx="${s.x}" cy="${s.y}" r="27" fill="${s.c}" stroke="#fff" stroke-width="4"/><text x="${s.x}" y="${s.y+7}" font-size="19" font-weight="800" text-anchor="middle" fill="#000">${s.i}</text>`});
  S.avail.forEach(o=>{g+=`<circle class="pl" cx="${o.pickup.x}" cy="${o.pickup.y}" r="38" fill="none" stroke="#2BD67B" stroke-width="4"/><circle class="pl" style="animation-delay:.8s" cx="${o.pickup.x}" cy="${o.pickup.y}" r="38" fill="none" stroke="#2BD67B" stroke-width="3"/>`});
@@ -574,7 +575,7 @@ function mapRealMount(){const el=$('lmap');if(!el)return;lfit=false;mapSig=msig(
   m.addLayer({id:'route-g',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FF7A1A','line-width':16,'line-opacity':.3,'line-blur':6}});
   m.addLayer({id:'route',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FFA24D','line-width':6}});
   mapRealUpdate()})}).catch(()=>{el.innerHTML='<div class="mapimg" style="top:0"></div><div class="net" style="position:absolute;left:12px;right:12px;bottom:230px">No cargó el mapa. Usa “Navegar en Google Maps”.</div>'})}
-function mapRealUpdate(){const m=lmap;if(!real()||!m||!window.maplibregl||!$('lmap')||!m.getSource('route'))return;lmk.forEach(x=>x.remove());lmk=[];const pts=[];
+function mapRealUpdate(){const m=lmap;if(!m||!window.maplibregl||!$('lmap')||!m.getSource('route'))return;lmk.forEach(x=>x.remove());lmk=[];const pts=[];
  const mk=(h,ll,anc,z)=>{const e=document.createElement('div');e.innerHTML=h;const n=e.firstElementChild;n.style.zIndex=z||1;const k=new maplibregl.Marker({element:n,anchor:anc||'center'}).setLngLat([ll[1],ll[0]]).addTo(m);lmk.push(k);return n};
  const stores={};R.disp.forEach(o=>{if(o.tienda&&o.tienda.lat!=null){const s=stores[o.tienda.slug]||(stores[o.tienda.slug]={t:o.tienda,n:0,mx:0});s.n++;s.mx=Math.max(s.mx,+o.pago||0)}});
  R.mios.forEach(o=>{if(o.tienda&&o.tienda.lat!=null&&!stores[o.tienda.slug])stores[o.tienda.slug]={t:o.tienda,n:0,mx:0}});
@@ -599,14 +600,14 @@ function mapRealUpdate(){const m=lmap;if(!real()||!m||!window.maplibregl||!$('lm
 /* ===== Render ===== */
 function lay(){const L2=$('layer');L2.innerHTML=(over==='gan'?ganancias():over==='new'?newForm():over==='av'?avEditor():over==='logros'?logrosAll():'')+modalUI();counts(L2,true);bars(L2,true)}
 function render(enter){const V=$('view');const old=V.querySelector('.scr');const top=old?old.scrollTop:0;let h='';
- if(lmap&&(S.tab!=='map'||enter||!real()||mapSig!==msig())){try{lmap.remove()}catch(e){}lmap=null;lyr=null;lmk=[]}
- if(S.tab==='map'&&real()&&lmap&&!enter&&S.screen==='app'){mapRealUpdate();updateNav();return}
+ if(lmap&&(S.tab!=='map'||enter||mapSig!==msig())){try{lmap.remove()}catch(e){}lmap=null;lyr=null;lmk=[]}
+ if(S.tab==='map'&&lmap&&!enter&&S.screen==='app'){mapRealUpdate();updateNav();return}
  if(S.screen==='splash')h=splash();else if(S.screen==='reg')h=reg();else h=S.tab==='home'?home():S.tab==='ped'?pedidos():S.tab==='map'?mapa():S.tab==='prog'?progreso():perfil();
  V.className=enter?'enter'+(S.screen!=='app'?' fade':''):'';V.innerHTML=h;
  const sc=V.querySelector('.scr');if(sc){if(enter)sc.querySelectorAll(':scope>*').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,9)));else sc.scrollTop=top}
  if(S.screen==='app'){if(!navBuilt)buildNav();updateNav();$('navw').style.display=''}else{$('navw').innerHTML='';navBuilt=false}
  if(S.screen==='app'&&S.tab==='map')mapMount();
- if(S.screen==='app'&&real()){if(S.tab==='map')geoOn();else if(!S.online)geoOff()}
+ if(S.screen==='app'){if(S.tab==='map')geoOn();else if(!S.online&&!(real()&&S.online))geoOff()}
  counts(V,enter);bars(V,enter);
  if(S.screen==='app'&&S.tab==='ped'){(real()?R.disp:S.avail).forEach(o=>seen.add(o.id))}
  lay()}
