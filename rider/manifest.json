@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07040f",
-  "theme_color": "#07040f",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "es-PE",
   "description": "App de motorizados RutaGO: pedidos cercanos, ganancias y progreso en Trujillo.",
   "icons": [
