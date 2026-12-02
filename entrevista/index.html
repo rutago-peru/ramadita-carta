@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0907">
+<meta name="robots" content="noindex">
+<title>Tu marca en 5 minutos · RutaGO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0907;--card:#16110D;--card2:#1F1812;--line:#3A2C20;--tx:#FFF3E6;--mu:#C9B39C;--or:#FF8A2B;--or2:#FFB36B;--err:#FF7A6B;--ok:#7DDB9A;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5}
+body{min-height:100dvh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em}.brand b{color:var(--or)}
+.stepn{font-size:13px;color:var(--mu)}
+.bar{display:flex;gap:4px;margin-bottom:14px}.bar i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .25s}.bar i.on{background:var(--or)}
+.pvbox.fl{position:static;background:none}
+.pvbox{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 80%,transparent);padding:2px 0 12px}
+.pvlbl{font-size:12px;color:var(--mu);margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.pvlbl:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+#pv{border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:background .3s,color .3s}
+.pvh{display:flex;align-items:center;gap:8px;padding:9px 12px}
+.pvlogo{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;overflow:hidden;flex:none}
+.pvlogo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pvnm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvhero{margin:0 12px;border-radius:11px;padding:16px 12px;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}
+.pvph{font-size:19px;line-height:1.15;font-weight:700;font-family:'Bricolage Grotesque',sans-serif;text-wrap:balance}
+.pvsub{font-size:11px;margin-top:4px;opacity:.9}
+.pvf{display:flex;gap:6px;padding:10px 12px 12px}
+.pvb{flex:1;text-align:center;padding:8px;border-radius:9px;font-weight:700;font-size:12px}
+.pvb2{padding:8px 11px;border-radius:9px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px}
+.tip{display:flex;gap:10px;background:var(--card2);border-radius:14px;padding:11px 12px;margin-bottom:14px;font-size:14px;color:var(--mu)}
+.tip i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#1A0E03;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.q{font-size:22px;line-height:1.2;margin-bottom:6px}
+.hint{font-size:14px;color:var(--mu);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:13px 12px;text-align:left;cursor:pointer;min-height:56px;transition:border-color .15s,transform .1s}
+.opt:active{transform:scale(.98)}
+.opt.on{border-color:var(--or);background:#2A1C10}
+.opt b{display:block;font-size:15px}.opt span{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}
+.sw{display:flex;gap:4px;margin-bottom:8px}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:block}
+.lab{display:block;font-size:14px;color:var(--mu);margin:14px 0 6px}
+input[type=text],input[type=tel],textarea{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;color:var(--tx);font:inherit;padding:12px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--or)}
+.err{color:var(--err);font-size:14px;margin-top:10px;min-height:20px}
+.up{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line);border-radius:14px;padding:16px;cursor:pointer;color:var(--or2);font-weight:500;min-height:64px;background:var(--card2)}
+.up input{display:none}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th.lg img{object-fit:contain;background:#fff}
+.th button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);cursor:pointer;font-size:14.5px;min-height:44px}
+.chip.on{border-color:var(--or);background:#2A1C10;color:var(--or2)}
+.frase{display:block;width:100%;text-align:left;margin-bottom:8px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);cursor:pointer;font-size:15.5px}
+.frase.on{border-color:var(--or);background:#2A1C10}
+.row{display:flex;gap:8px;align-items:center}
+.mic{flex:none;width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);cursor:pointer;font-size:13px;color:var(--or2)}
+.mic.on{background:var(--or);color:#1A0E03;border-color:var(--or)}
+.picker{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--mu)}
+.picker input{width:46px;height:40px;border:0;background:none;padding:0}
+.sum{list-style:none;padding:0;margin:0 0 12px}.sum li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.sum li span:first-child{color:var(--mu)}.sum li span:last-child{text-align:right;max-width:62%;overflow-wrap:anywhere}
+.cons{margin:12px 0 0;padding:0;list-style:none}.cons li{padding:9px 12px;border-radius:12px;background:var(--card2);margin-bottom:8px;font-size:14px}.cons li:before{content:"→ ";color:var(--or)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:18px 16px calc(14px + env(safe-area-inset-bottom));z-index:10}
+.nav .in{max-width:520px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);font-weight:700;font-size:16px;cursor:pointer}
+.btn.pri{background:var(--or);border-color:var(--or);color:#1A0E03}
+.btn.sm{flex:none;padding:0 20px}
+.btn:disabled{opacity:.6}
+.done{text-align:center;padding:26px 8px}
+.done h2{font-size:26px;margin-bottom:8px}
+.id{display:inline-block;margin:14px 0;padding:8px 16px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-family:monospace;letter-spacing:.08em;color:var(--or2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button:focus-visible,.opt:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">Ruta<b>GO</b></div><div class="stepn" id="stepn"></div></header>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="pvbox" id="pvbox">
+<p class="pvlbl">Así va quedando tu web</p>
+<div id="pv"></div>
+</div>
+<main id="main"><div class="card"><div class="tip"><i>R</i><div id="tip"></div></div><div id="step"></div><div class="err" id="err" role="alert"></div></div></main>
+</div>
+<div class="nav"><div class="in"><button class="btn sm" id="back" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></div>
+
+<script>
+var API='https://uwsfcnnzgvpanzqoctno.supabase.co/functions/v1/marca';
+var TOTAL=8;
+var R={
+pol:{n:'Pollería',d:'Pollo a la brasa y parrillas',sub:'Pollo a la brasa · delivery y local',cta:'Pedir por WhatsApp',
+ tip:'En pollerías el rojo, naranja y dorado abren el apetito y se reconocen desde lejos.',
+ pal:[['Brasa',['#C2410C','#FDBA3B','#FFF3E0']],['Dorado',['#8A5A00','#F5C518','#FFF8E1']],['Rojo parrilla',['#9B1C1C','#F59E0B','#FDEEEE']],['Carbón',['#111111','#F2994A','#FFFFFF']]],
+ ph:['El pollo de siempre, a la brasa','Crocante por fuera, jugoso por dentro','La sazón de familia en cada presa']},
+cri:{n:'Restaurante criollo',d:'Menú, almuerzos y carta',sub:'Comida criolla · menú y carta',cta:'Pedir por WhatsApp',
+ tip:'En comida criolla funcionan los colores tierra y los ajíes: transmiten tradición y sazón casera.',
+ pal:[['Ají',['#B91C1C','#F5B700','#FFF5E6']],['Huaca',['#7C3A1D','#E0A040','#F6ECDC']],['Valle',['#2F6B3A','#F2C14E','#F1F7EC']],['Chicha',['#5B2A86','#F2A541','#F6EFFA']]],
+ ph:['Sazón criolla como en casa','Platos con historia, hechos al momento','Tu almuerzo de Trujillo']},
+mar:{n:'Marisquería',d:'Ceviches y mariscos',sub:'Ceviches y mariscos frescos',cta:'Pedir por WhatsApp',
+ tip:'En marisquerías los azules y turquesas dicen frescura. Un toque de naranja o coral abre el apetito.',
+ pal:[['Mar',['#0B6E8A','#7FD1C7','#EAF8F6']],['Ola',['#0A3D62','#F6B93B','#E8F1F8']],['Coral',['#C8503A','#FFD1A9','#FFF1EA']],['Perla',['#1F2D3D','#5EC8D8','#F4FBFC']]],
+ ph:['Del mar a tu mesa, fresco hoy','Ceviche que sabe a mar','El sabor del norte, bien servido']},
+car:{n:'Carnicería',d:'Cortes y pedidos al peso',sub:'Cortes frescos · pedidos al peso',cta:'Pedir cortes por WhatsApp',
+ tip:'En carnicerías los rojos profundos y marrones transmiten calidad. Evita los colores muy chillones.',
+ pal:[['Corte',['#7A1111','#E8B4A0','#FBEFEA']],['Leña',['#3B2417','#D98E4A','#F4EBE2']],['Brasa negra',['#111111','#FF7043','#FFFFFF']],['Campo',['#4A5D23','#E3B778','#F5F3E7']]],
+ ph:['Carne fresca, cortada a tu gusto','El corte justo para tu parrilla','Calidad que se ve y se prueba']},
+fer:{n:'Ferretería',d:'Materiales y herramientas',sub:'Materiales y herramientas · cotiza',cta:'Cotizar por WhatsApp',
+ tip:'En ferreterías el azul acero, el amarillo y el naranja de obra dan confianza y se ven desde lejos.',
+ pal:[['Acero',['#1F3A5F','#F2B705','#EEF2F6']],['Obra',['#222222','#FF8A00','#F5F5F5']],['Taller',['#B3261E','#FFC93C','#F6F1EA']],['Cemento',['#4A4F55','#2EC4B6','#F1F3F4']]],
+ ph:['Todo para tu obra, en un solo lugar','Herramientas que no te fallan','Cotiza hoy, recibe hoy']},
+flo:{n:'Florería',d:'Arreglos, ramos y detalles',sub:'Arreglos y ramos · entregas a domicilio',cta:'Pedir arreglo por WhatsApp',
+ tip:'En florerías los verdes suaves y rosas dan frescura y cariño. Deja que las flores sean las protagonistas.',
+ pal:[['Jardín',['#2E6B4F','#F4A6B8','#FDF1F4']],['Pétalo',['#B8336A','#FFD6E0','#FFF4F7']],['Sol',['#C77700','#7BB661','#FFF8E6']],['Lavanda',['#6C4AB6','#CDB4F5','#F6F1FD']]],
+ ph:['Flores que dicen lo que tú no','Un detalle que se recuerda','Frescas, hechas a mano']},
+otr:{n:'Otro negocio',d:'Cuéntanos a qué te dedicas',sub:'Trujillo · atención por WhatsApp',cta:'Escríbenos por WhatsApp',
+ tip:'Elige colores que te representen y se vean bien en celular. Menos es más: un color fuerte y uno de apoyo.',
+ pal:[['Fuego',['#C2410C','#FFB36B','#FFF4E8']],['Tierra',['#6B4423','#D9A441','#F7EEDD']],['Mar',['#0B6E8A','#7FD1C7','#EAF8F6']],['Noche',['#111111','#F2994A','#FFFFFF']]],
+ ph:['Calidad que se nota desde el primer día','Hecho aquí, pensado para ti','Tu negocio de confianza en Trujillo']}
+};
+var SENTIR=['Familiar','Tradicional','Premium','Rápido','Divertido','Saludable','Moderno','De barrio'];
+var S={step:0,rubro:'',nombre:'',wa:'',logo:null,fotos:[],pal:null,palIdx:0,estilo:'calida',sentir:[],frase:'',plato:'',historia:'',ideas:'',ref:'',sending:false,done:null};
+try{var d=JSON.parse(localStorage.getItem('rg-marca')||'null');if(d){['rubro','nombre','wa','estilo','sentir','frase','plato','historia','ideas','ref'].forEach(function(k){if(d[k]!=null)S[k]=d[k]});if(d.pal)S.pal=d.pal;S.palIdx=d.palIdx||0}}catch(e){}
+function save(){try{localStorage.setItem('rg-marca',JSON.stringify({rubro:S.rubro,nombre:S.nombre,wa:S.wa,estilo:S.estilo,sentir:S.sentir,frase:S.frase,plato:S.plato,historia:S.historia,ideas:S.ideas,ref:S.ref,pal:S.pal,palIdx:S.palIdx}))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(i){return document.getElementById(i)}
+
+/* ---- color helpers ---- */
+function h2r(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function r2h(a){return'#'+a.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return(v<16?'0':'')+v.toString(16)}).join('').toUpperCase()}
+function mix(a,b,t){var x=h2r(a),y=h2r(b);return r2h(x.map(function(v,i){return v+(y[i]-v)*t}))}
+function lum(h){var c=h2r(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function contrast(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function curPal(){var r=R[S.rubro]||R.otr;if(S.pal&&S.pal.c)return S.pal;return{nombre:r.pal[0][0],c:r.pal[0][1]}}
+
+/* ---- preview ---- */
+function renderPV(){
+var r=R[S.rubro]||R.otr,p=curPal().c,dark=S.estilo==='premium';
+var bg=dark?'#141210':p[2],fg=dark?'#F5EFE6':'#2A1B12';
+var nm=S.nombre.trim()||(S.rubro?r.n:'Tu negocio');
+var hb=dark?'#000':p[0],hc=dark?p[1]:'#fff';
+var ph=S.frase||r.ph[0];
+var lg=S.logo?'<img alt="" src="'+S.logo+'">':esc(nm.charAt(0).toUpperCase());
+var hero=S.fotos.length?'background-image:linear-gradient(180deg,rgba(0,0,0,.25),'+(dark?'rgba(0,0,0,.9)':hexA(p[0],.93))+'),url('+S.fotos[0]+');':'background:'+hb+';';
+var btnTx=lum(p[1])>.35?'#2A1B12':'#fff';
+$('pv').style.background=bg;$('pv').style.color=fg;$('pv').style.fontFamily=dark?'Georgia,serif':"'DM Sans',sans-serif";
+$('pv').innerHTML='<div class="pvh"><div class="pvlogo" style="background:'+p[1]+';color:'+(lum(p[1])>.35?'#2A1B12':'#fff')+'">'+lg+'</div><div class="pvnm">'+esc(nm)+'</div></div>'
++'<div class="pvhero" style="'+hero+'color:'+hc+(dark?';border:1px solid '+p[1]:'')+'"><div class="pvph">'+esc(ph)+'</div><div class="pvsub">'+esc(r.sub)+'</div></div>'
++'<div class="pvf"><div class="pvb" style="background:'+p[1]+';color:'+btnTx+'">'+esc(r.cta)+'</div><div class="pvb2" style="border:1px solid '+(dark?p[1]:p[0])+';color:'+(dark?p[1]:p[0])+'">Ver carta</div></div>';
+}
+function hexA(h,a){var c=h2r(h);return'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+
+/* ---- images ---- */
+function fileToBitmap(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){URL.revokeObjectURL(u);ok(i)};i.onerror=function(){URL.revokeObjectURL(u);no(new Error('img'))};i.src=u})}
+function toBlob(c,t,q){return new Promise(function(ok){c.toBlob(ok,t,q)})}
+function blobURL(b){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result)};r.readAsDataURL(b)})}
+async function comprimir(file,max,isLogo){
+ var im=await fileToBitmap(file),w=im.naturalWidth,h=im.naturalHeight;
+ if(!w||!h)throw new Error('img');
+ var k=Math.min(1,max/Math.max(w,h)),maxB=300000;
+ for(var round=0;round<4;round++){
+  var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+  var x=c.getContext('2d');if(!isLogo){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);
+  var qs=[.82,.7,.58,.46];
+  for(var i=0;i<qs.length;i++){
+   var b=await toBlob(c,'image/webp',qs[i]);
+   if(!b||b.type!=='image/webp'){b=await toBlob(c,isLogo?'image/png':'image/jpeg',qs[i])}
+   if(b&&b.size<=maxB&&b.size>200)return blobURL(b);
+   if(b&&b.type==='image/png')break;
+  }
+  k*=.78;
+ }
+ throw new Error('big');
+}
+function sacarColores(src){return new Promise(function(ok){var i=new Image();i.onload=function(){var c=document.createElement('canvas');c.width=c.height=40;var x=c.getContext('2d');x.drawImage(i,0,0,40,40);var d;try{d=x.getImageData(0,0,40,40).data}catch(e){return ok(null)}
+ var B={};for(var p=0;p<d.length;p+=4){if(d[p+3]<128)continue;var r=d[p],g=d[p+1],b=d[p+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mn>225)continue;var sat=mx?(mx-mn)/mx:0;var key=(r>>5)+','+(g>>5)+','+(b>>5);var o=B[key]||(B[key]={n:0,r:0,g:0,b:0,s:0});o.n++;o.r+=r;o.g+=g;o.b+=b;o.s+=sat}
+ var L=Object.keys(B).map(function(k){var o=B[k];return{n:o.n*(0.4+o.s/o.n),c:[o.r/o.n,o.g/o.n,o.b/o.n]}}).sort(function(a,b){return b.n-a.n});
+ if(!L.length)return ok(null);
+ var m=r2h(L[0].c),s=null;for(var j=1;j<L.length;j++){var h=r2h(L[j].c);if(Math.abs(lum(h)-lum(m))>.08||contrast(h,m)>1.3){s=h;break}}
+ if(!s)s=mix(m,'#FFFFFF',.55);
+ ok([m,s,mix(m,'#FFFFFF',.93)])};i.onerror=function(){ok(null)};i.src=src})}
+
+/* ---- consejos locales del asistente ---- */
+function consejos(){
+ var L=[],p=curPal().c,r=R[S.rubro]||R.otr;
+ if(contrast('#FFFFFF',p[0])<4.5&&S.estilo==='calida')L.push('Con '+esc(curPal().nombre)+' el texto blanco se lee justo. Un tono más oscuro se verá mejor en el celular.');
+ if(!S.logo)L.push('No subiste logo: usaremos tu nombre en letras. Puedes mandarlo después por WhatsApp.');
+ if(S.fotos.length<3)L.push('Con 3 a 6 fotos de tus productos la carta se ve completa y vende más.');
+ if(!S.historia||S.historia.trim().length<40)L.push('Una historia corta de 2 líneas ("cómo nació") hace tu web única frente a las demás.');
+ if(!S.plato)L.push('Dinos tu producto estrella: lo pondremos primero en la portada.');
+ if(S.sentir.length>3)L.push('Elegiste varias personalidades. Quedarte con 2 o 3 da una marca más clara.');
+ if(!L.length)L.push('Tu información está completa. Con esto armamos una web que suene a ti.');
+ return L;
+}
+var TIPS=[
+ 'Hola, soy el asistente de RutaGO. En unos 5 minutos armamos la base de la web de tu negocio. Empecemos: ¿a qué te dedicas?',
+ 'Con tu nombre y tu WhatsApp, tu portada ya empieza a tomar forma arriba.',
+ 'Mejor un logo con fondo transparente (PNG). Las fotos, con buena luz y sin filtros. Si no tienes todo hoy, sigue sin problema.',
+ null,
+ 'Elige el estilo que más se parezca a cómo quieres que te vean.',
+ 'Elige hasta 3 palabras que describan tu negocio. Con eso te propongo frases para tu portada.',
+ 'Cuéntanos con tus palabras. Puedes escribir o dictar con el micrófono. No tiene que quedar perfecto.',
+ 'Revisa tu resumen. Si algo no te gusta, vuelve atrás: nada se envía hasta que toques el botón final.'
+];
+
+/* ---- steps ---- */
+function stepHTML(){
+ var r=R[S.rubro]||R.otr,i=S.step,h='';
+ if(i===0){h='<h2 class="q">¿A qué se dedica tu negocio?</h2><p class="hint">Con esto te mostramos colores y frases que funcionan en tu rubro.</p><div class="grid">';
+  Object.keys(R).forEach(function(k){h+='<button type="button" class="opt'+(S.rubro===k?' on':'')+'" data-rubro="'+k+'"><b>'+R[k].n+'</b><span>'+R[k].d+'</span></button>'});h+='</div>'}
+ if(i===1){h='<h2 class="q">¿Cómo se llama tu negocio?</h2><label class="lab" for="nom">Nombre</label><input id="nom" type="text" maxlength="80" autocomplete="organization" placeholder="Ej. '+esc(r.n)+' Diana" value="'+esc(S.nombre)+'">'
+  +'<label class="lab" for="wa">Tu WhatsApp (para escribirte)</label><input id="wa" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="9XX XXX XXX" value="'+esc(S.wa)+'">'}
+ if(i===2){h='<h2 class="q">Tu logo y tus fotos</h2><p class="hint">Opcional hoy. Se ven al instante en tu portada.</p>'
+  +'<label class="up" tabindex="0"><input id="fl" type="file" accept="image/*"><span>'+(S.logo?'Cambiar logo':'Subir mi logo')+'</span></label>'
+  +(S.logo?'<div class="thumbs"><div class="th lg"><img alt="Tu logo" src="'+S.logo+'"><button type="button" data-rmlogo aria-label="Quitar logo">×</button></div></div>':'')
+  +'<label class="up" style="margin-top:14px" tabindex="0"><input id="ff" type="file" accept="image/*" multiple><span>Subir fotos de mis productos ('+S.fotos.length+'/6)</span></label>'
+  +'<div class="thumbs">'+S.fotos.map(function(f,k){return'<div class="th"><img alt="Foto '+(k+1)+'" src="'+f+'"><button type="button" data-rmfoto="'+k+'" aria-label="Quitar foto '+(k+1)+'">×</button></div>'}).join('')+'</div>'}
+ if(i===3){var L=r.pal.slice();h='<h2 class="q">Elige tus colores</h2><p class="hint">Toca una paleta y mira tu portada arriba.</p><div class="grid">';
+  if(S.logoPal)h+='<button type="button" class="opt'+(S.palIdx===-1?' on':'')+'" data-pal="-1"><span class="sw">'+S.logoPal.map(function(c){return'<i style="background:'+c+'"></i>'}).join('')+'</span><b>Los de mi logo</b></button>';
+  L.forEach(function(q,k){h+='<button type="button" class="opt'+(S.palIdx===k?' on':'')+'" data-pal="'+k+'"><span class="sw">'+q[1].map(function(c){return'<i style="background:'+c+'"></i>'}).join('')+'</span><b>'+q[0]+'</b></button>'});
+  h+='</div><label class="picker">Otro color principal <input type="color" id="cc" value="'+(S.palIdx===-2?curPal().c[0]:'#C2410C')+'" aria-label="Elegir otro color principal"></label>'}
+ if(i===4){h='<h2 class="q">¿Qué estilo va contigo?</h2><div class="grid"><button type="button" class="opt'+(S.estilo==='calida'?' on':'')+'" data-est="calida"><b>Cálida y familiar</b><span>Colores vivos, letra amable</span></button><button type="button" class="opt'+(S.estilo==='premium'?' on':'')+'" data-est="premium"><b>Oscura y premium</b><span>Fondo negro, letra elegante</span></button></div>'}
+ if(i===5){h='<h2 class="q">¿Cómo es tu negocio?</h2><p class="hint">Hasta 3 palabras.</p><div class="chips">'+SENTIR.map(function(s){return'<button type="button" class="chip'+(S.sentir.indexOf(s)>-1?' on':'')+'" data-sen="'+s+'">'+s+'</button>'}).join('')+'</div>'
+  +'<label class="lab">Frase para tu portada</label>'+r.ph.map(function(t){return'<button type="button" class="frase'+(S.frase===t?' on':'')+'" data-fra="'+esc(t)+'">'+esc(t)+'</button>'}).join('')
+  +'<input id="fr" type="text" maxlength="90" placeholder="O escribe la tuya" value="'+(r.ph.indexOf(S.frase)>-1?'':esc(S.frase))+'">'}
+ if(i===6){h='<h2 class="q">Cuéntanos tu historia</h2><label class="lab" for="pl">Tu producto estrella</label><input id="pl" type="text" maxlength="100" placeholder="Ej. el pollo a la brasa con la receta de mi papá" value="'+esc(S.plato)+'">'
+  +'<label class="lab" for="hi">¿Cómo nació tu negocio?</label><div class="row" style="align-items:flex-start"><textarea id="hi" maxlength="1000" placeholder="Escribe o dicta con el micrófono">'+esc(S.historia)+'</textarea><button type="button" class="mic" id="mic" aria-label="Dictar">Voz</button></div>'
+  +'<label class="lab" for="id">Ideas o cosas que quieres en tu web</label><textarea id="id" maxlength="1000" placeholder="Colores que te gustan, algo que viste en otra página, lo que se te ocurra">'+esc(S.ideas)+'</textarea>'
+  +'<label class="lab" for="rf">Links o nombres de páginas que te gustan (opcional)</label><input id="rf" type="text" maxlength="300" value="'+esc(S.ref)+'">'}
+ if(i===7){var p=curPal();h='<h2 class="q">Tu resumen</h2><ul class="sum"><li><span>Negocio</span><span>'+esc(S.nombre)+'</span></li><li><span>Rubro</span><span>'+esc(r.n)+'</span></li><li><span>Colores</span><span>'+esc(p.nombre)+'</span></li><li><span>Estilo</span><span>'+(S.estilo==='premium'?'Oscura y premium':'Cálida y familiar')+'</span></li><li><span>Frase</span><span>'+esc(S.frase||r.ph[0])+'</span></li><li><span>Logo y fotos</span><span>'+(S.logo?'Logo, ':'Sin logo, ')+S.fotos.length+' foto(s)</span></li></ul>'
+  +'<p class="hint" style="margin-bottom:6px">Consejos de tu asistente</p><ul class="cons">'+consejos().map(function(c){return'<li>'+c+'</li>'}).join('')+'</ul>'
+  +'<input class="hp" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">'}
+ return h;
+}
+function draw(){
+ $('stepn').textContent=S.done?'Listo':'Paso '+(S.step+1)+' de '+TOTAL;
+ $('bar').innerHTML=Array.from({length:TOTAL},function(_,k){return'<i class="'+(k<=S.step||S.done?'on':'')+'"></i>'}).join('');
+ $('err').textContent='';
+ $('pvbox').classList.toggle('fl',S.step>=6);
+ if(S.done){$('pvbox').querySelector('.pvlbl').textContent='Tu portada';$('step').innerHTML='<div class="done"><h2>¡Recibido, '+esc(S.nombre)+'!</h2><p class="hint">Ya tenemos tu información. Te escribiremos al WhatsApp que dejaste para mostrarte tu web.</p><div class="id">'+esc(S.done)+'</div><p class="hint">Guarda este código por si lo necesitas.</p></div>';$('tip').textContent='Gracias por confiar en RutaGO. Tu marca queda en buenas manos.';document.querySelector('.nav').style.display='none';renderPV();return}
+ var t=TIPS[S.step];if(S.step===3)t=(R[S.rubro]||R.otr).tip+(S.logoPal?' Si prefieres, usa los colores de tu logo.':'');
+ $('tip').textContent=t;
+ $('step').innerHTML=stepHTML();
+ $('back').style.visibility=S.step?'visible':'hidden';
+ $('next').textContent=S.step===TOTAL-1?(S.sending?'Enviando…':'Enviar mi marca'):'Siguiente';
+ $('next').disabled=S.sending;
+ renderPV();
+}
+function setErr(m){$('err').textContent=m||''}
+function validar(){
+ if(S.step===0&&!S.rubro){setErr('Elige a qué se dedica tu negocio.');return false}
+ if(S.step===1){var n=S.nombre.trim();if(n.length<2){setErr('Escribe el nombre de tu negocio.');return false}
+  var w=S.wa.replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'');if(!/^9\d{8}$/.test(w)){setErr('Escribe tu WhatsApp de 9 dígitos, empieza con 9.');return false}}
+ return true;
+}
+function toast(m){setErr(m)}
+
+/* ---- eventos ---- */
+$('step').addEventListener('click',function(e){
+ var t=e.target.closest('button');if(!t)return;
+ if(t.dataset.rubro){S.rubro=t.dataset.rubro;S.palIdx=0;S.pal=null;S.frase='';save();draw();return}
+ if(t.hasAttribute('data-rmlogo')){S.logo=null;S.logoPal=null;if(S.palIdx===-1){S.palIdx=0;S.pal=null}draw();return}
+ if(t.dataset.rmfoto!=null){S.fotos.splice(+t.dataset.rmfoto,1);draw();return}
+ if(t.dataset.pal!=null){var k=+t.dataset.pal;S.palIdx=k;if(k===-1)S.pal={nombre:'Los de mi logo',c:S.logoPal};else{var q=(R[S.rubro]||R.otr).pal[k];S.pal={nombre:q[0],c:q[1]}}save();draw();return}
+ if(t.dataset.est){S.estilo=t.dataset.est;save();draw();return}
+ if(t.dataset.sen){var i=S.sentir.indexOf(t.dataset.sen);if(i>-1)S.sentir.splice(i,1);else if(S.sentir.length<3)S.sentir.push(t.dataset.sen);else{setErr('Máximo 3 palabras. Quita una para elegir otra.');return}save();draw();return}
+ if(t.dataset.fra!=null){S.frase=t.dataset.fra;save();draw();return}
+});
+$('step').addEventListener('input',function(e){
+ var i=e.target.id;
+ if(i==='nom'){S.nombre=e.target.value;renderPV()}
+ else if(i==='wa'){S.wa=e.target.value}
+ else if(i==='fr'){S.frase=e.target.value;document.querySelectorAll('.frase').forEach(function(b){b.classList.remove('on')});renderPV()}
+ else if(i==='pl')S.plato=e.target.value;
+ else if(i==='hi')S.historia=e.target.value;
+ else if(i==='id')S.ideas=e.target.value;
+ else if(i==='rf')S.ref=e.target.value;
+ else if(i==='cc'){var m=e.target.value.toUpperCase();S.palIdx=-2;S.pal={nombre:'Mi color',c:[m,mix(m,'#FFFFFF',.55),mix(m,'#FFFFFF',.93)]};renderPV()}
+ setErr('');save();
+});
+$('step').addEventListener('change',async function(e){
+ var i=e.target.id,f=e.target.files;
+ if(i==='fl'&&f&&f[0]){setErr('Preparando tu logo…');try{S.logo=await comprimir(f[0],600,true);S.logoPal=await sacarColores(S.logo);if(S.logoPal){S.palIdx=-1;S.pal={nombre:'Los de mi logo',c:S.logoPal}}setErr('');}catch(x){setErr('No se pudo leer esa imagen. Prueba con otra.')}draw()}
+ if(i==='ff'&&f&&f.length){var libre=6-S.fotos.length;if(libre<=0){setErr('Ya tienes 6 fotos. Quita alguna para subir otra.');return}setErr('Preparando fotos…');var n=0;for(var k=0;k<f.length&&n<libre;k++){try{S.fotos.push(await comprimir(f[k],900,false));n++}catch(x){setErr('Alguna foto no se pudo leer.')}}if(f.length>libre&&n===libre)setErr('Solo caben 6 fotos; subí las primeras.');draw()}
+});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('up')){e.preventDefault();e.target.querySelector('input').click()}});
+/* dictado por voz */
+document.addEventListener('click',function(e){
+ var b=e.target.closest('#mic');if(!b)return;
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){setErr('Tu navegador no permite dictar. Escribe tu historia.');return}
+ if(window._rec){window._rec.stop();return}
+ var rec=new SR();rec.lang='es-PE';rec.interimResults=false;rec.continuous=true;window._rec=rec;b.classList.add('on');
+ rec.onresult=function(ev){var t='';for(var i=ev.resultIndex;i<ev.results.length;i++)t+=ev.results[i][0].transcript;var ta=$('hi');if(ta){ta.value=(ta.value+' '+t).trim().slice(0,1000);S.historia=ta.value;save()}};
+ rec.onend=function(){window._rec=null;b.classList.remove('on')};rec.onerror=function(){window._rec=null;b.classList.remove('on')};
+ try{rec.start()}catch(x){window._rec=null;b.classList.remove('on')}
+});
+$('back').onclick=function(){if(window._rec)window._rec.stop();if(S.step>0){S.step--;draw();window.scrollTo({top:0,behavior:'smooth'})}};
+$('next').onclick=async function(){
+ if(!validar())return;
+ if(window._rec)window._rec.stop();
+ if(S.step<TOTAL-1){S.step++;draw();window.scrollTo({top:0,behavior:'smooth'});return}
+ S.sending=true;draw();
+ var r=R[S.rubro]||R.otr,p=curPal();
+ var body={action:'enviar',negocio:S.nombre.trim(),rubro:S.rubro,wa:S.wa.replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''),paleta:p.nombre,colores:p.c,estilo:S.estilo,frase:S.frase||r.ph[0],historia:S.historia,plato:S.plato,sentir:S.sentir,ideas:S.ideas,ref:S.ref,logo:S.logo,fotos:S.fotos,web:($('web')||{}).value||''};
+ try{
+  var res=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  var j=await res.json().catch(function(){return{}});
+  if(!res.ok||!j.ok)throw new Error(j.error||'No se pudo enviar. Intenta otra vez.');
+  S.done=j.id;try{localStorage.removeItem('rg-marca')}catch(e){}
+  S.sending=false;draw();window.scrollTo({top:0})
+ }catch(err){S.sending=false;draw();setErr(err.message&&err.message!=='Failed to fetch'?err.message:'No hay conexión. Revisa tu internet e intenta otra vez.')}
+};
+if(!S.rubro)S.step=0;
+draw();
+</script>
+</body>
+</html>
