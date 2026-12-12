@@ -1,7 +1,7 @@
 // RutaGO Rider · service worker: abre rápido y sin señal muestra la última versión.
 // Nunca guarda respuestas de la central (otro dominio): los pedidos siempre se piden en vivo.
 const C = 'rg-rider-v8-0';
-const SHELL = ['./', './index.html', './manifest.json', './assets/avatar.jpg', './assets/map.webp', './assets/logo.webp', './assets/logo_rider.webp', './assets/icon-192.png', './assets/m_hi.webp', './assets/m_walk.webp', './assets/m_hi_l.webp'];
+const SHELL = ['./', './index.html', './manifest.json', './assets/avatar.jpg', './assets/map.webp', './assets/logo.webp', './assets/logo_rider.webp', './assets/icon-192.png', './assets/chasqui_cut.webp', './assets/chasqui_face.webp', './assets/logo_full.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
