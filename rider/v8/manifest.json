@@ -1,0 +1,18 @@
+{
+  "name": "RutaGO Rider 8",
+  "short_name": "RutaGO Rider",
+  "id": "./",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#C6F23A",
+  "theme_color": "#C6F23A",
+  "lang": "es-PE",
+  "description": "App de motorizados RutaGO: pedidos cercanos, ganancias y progreso en Trujillo.",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
